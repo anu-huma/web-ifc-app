@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Test Worker</title>
+</head>
+<body>
+  <script>
+    const workerURL = new URL('/worker/IFCWorker.worker.mjs', window.location.origin).href;
+    const worker = new Worker(workerURL, { type: 'module' });
+
+    worker.onmessage = (e) => {
+      console.log('Message from worker:', e.data);
+    };
+
+    worker.onerror = (error) => {
+      console.error('Worker error:', error);
+    };
+
+    worker.postMessage('Hello from main thread');
+  </script>
+</body>
+</html>
